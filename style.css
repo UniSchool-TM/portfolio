@@ -668,26 +668,33 @@ body.menu-open .header {
    ACHIEVEMENTS (DARK)
 --------------------------------------------------------- */
 .section--dark .sec-head__no { color: var(--accent); }
-.achv { display: grid; }
-.achv__item {
-  display: grid; grid-template-columns: 90px 1fr;
-  gap: 20px; align-items: start;
-  padding: clamp(28px, 4vw, 44px) 0;
-  border-top: 1px solid var(--line);
+.achv {
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
 }
-.achv__item:last-child { border-bottom: 1px solid var(--line); }
+.achv__item {
+  display: grid; grid-template-columns: 46px 1fr;
+  gap: 14px; align-items: start;
+  padding: 22px 24px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition: border-color 0.3s ease;
+}
+.achv__item:hover { border-color: var(--accent); }
+.achv__item:last-child { grid-column: 1 / -1; }
 .achv__no {
   font-family: var(--font-en); font-weight: 700;
-  font-size: clamp(1.6rem, 3.4vw, 2.4rem);
+  font-size: 1.55rem;
   color: transparent;
   -webkit-text-stroke: 1px var(--accent);
-  line-height: 1;
+  line-height: 1.15;
 }
 .achv__item h3 {
-  font-size: clamp(1.05rem, 2vw, 1.3rem); font-weight: 700;
-  margin-bottom: 10px;
+  font-size: 1.05rem; font-weight: 700; line-height: 1.5;
+  margin-bottom: 6px;
 }
-.achv__item p { color: var(--muted); font-size: 0.92rem; max-width: 46em; }
+.achv__item p { color: var(--muted); font-size: 0.9rem; line-height: 1.75; }
 .achv__item:hover .achv__no { color: var(--accent); -webkit-text-stroke: 0; transition: 0.3s; }
 
 /* ---------------------------------------------------------
@@ -876,8 +883,8 @@ body.is-ready .hero__media { transition-delay: 0.3s; }
   .posts-head { flex-direction: column; align-items: flex-start; gap: 14px; margin-bottom: 30px; }
   .post__body { padding: 14px 15px 15px; }
 
-  .achv__item { grid-template-columns: 44px 1fr; gap: 14px; padding: 24px 0; }
-  .achv__no { font-size: 1.45rem; }
+  .achv__item { grid-template-columns: 40px 1fr; gap: 12px; padding: 20px; }
+  .achv__no { font-size: 1.35rem; }
 
   .org { grid-template-columns: 1fr; }
   .org__body { padding: 28px 24px; }
@@ -888,6 +895,11 @@ body.is-ready .hero__media { transition-delay: 0.3s; }
   .tool { padding: 24px 22px; }
 
   .contact__actions { margin-top: 32px; }
+}
+
+@media (max-width: 860px) {
+  .achv { grid-template-columns: 1fr; gap: 12px; }
+  .achv__item:last-child { grid-column: auto; }
 }
 
 @media (max-width: 560px) {
