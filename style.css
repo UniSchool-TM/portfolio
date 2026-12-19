@@ -903,6 +903,11 @@ body.is-ready .hero__media { transition-delay: 0.3s; }
 }
 
 @media (max-width: 560px) {
+  /* HERO: 狭い画面でも1行に収める */
+  .hero__eyebrow { font-size: 0.68rem; letter-spacing: 0.1em; gap: 10px; white-space: nowrap; }
+  .hero__eyebrow::before { width: 24px; flex: none; }
+  .hero__cta .btn { padding: 13px 10px; white-space: nowrap; }
+
   /* VIEWFINDER をコンパクトに */
   .vf__corner { width: 18px; height: 18px; border-width: 1.5px; }
   .vf__corner--tl, .vf__corner--tr { top: 10px; }
