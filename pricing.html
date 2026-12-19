@@ -48,8 +48,17 @@
     font-family: var(--font-en); font-weight: 700;
     font-size: clamp(1.6rem, 3.4vw, 2.2rem); letter-spacing: -0.01em; line-height: 1.2;
   }
+  /* 金額の右端と単位の開始位置を全行で揃える（単位の長さで金額がずれない） */
+  .pricing-table__price-inner {
+    display: inline-grid; grid-template-columns: auto 4.6rem;
+    align-items: baseline; text-align: left;
+  }
+  .pricing-table__amount {
+    text-align: right; font-variant-numeric: tabular-nums;
+  }
   .pricing-table__price small {
     font-family: var(--font-jp); font-weight: 500; font-size: 0.85rem; color: var(--muted);
+    padding-left: 0.2em; white-space: nowrap;
   }
   .pricing__note {
     color: #3c403c; font-size: 1rem; line-height: 1.85;
@@ -68,8 +77,9 @@
   .pricing__cta .contact__lead { margin-top: 0; }
   @media (max-width: 640px) {
     .pricing-table th, .pricing-table td { padding: 20px 2px; }
-    .pricing-table__price { padding-left: 14px; font-size: 1.45rem; }
-    .pricing-table__price small { display: block; margin-top: 2px; }
+    .pricing-table__price { padding-left: 14px; font-size: 1.35rem; }
+    .pricing-table__price-inner { grid-template-columns: auto 4.2rem; }
+    .pricing-table__price small { font-size: 0.78rem; }
   }
 </style>
 </head>
@@ -130,28 +140,28 @@
             <span class="pricing-table__name">横動画</span>
             <span class="pricing-table__desc">YouTubeなどの横型動画の編集。完成尺10分ごとに計算します。</span>
           </th>
-          <td class="pricing-table__price">5,000円<small>／10分ごと</small></td>
+          <td class="pricing-table__price"><span class="pricing-table__price-inner"><span class="pricing-table__amount">5,000円</span><small>／10分ごと</small></span></td>
         </tr>
         <tr>
           <th scope="row">
             <span class="pricing-table__name">ショート</span>
             <span class="pricing-table__desc">縦型ショート動画の編集、1本あたりの料金です。</span>
           </th>
-          <td class="pricing-table__price">2,000円<small>／本</small></td>
+          <td class="pricing-table__price"><span class="pricing-table__price-inner"><span class="pricing-table__amount">2,000円</span><small>／本</small></span></td>
         </tr>
         <tr>
           <th scope="row">
             <span class="pricing-table__name">サムネイル</span>
             <span class="pricing-table__desc">動画サムネイルの制作、1枚あたりの料金です。</span>
           </th>
-          <td class="pricing-table__price">1,000円<small>／枚</small></td>
+          <td class="pricing-table__price"><span class="pricing-table__price-inner"><span class="pricing-table__amount">1,000円</span><small>／枚</small></span></td>
         </tr>
         <tr>
           <th scope="row">
             <span class="pricing-table__name">投稿設定</span>
             <span class="pricing-table__desc">タイトル・概要欄などの投稿まわりの設定、1本あたりの料金です。</span>
           </th>
-          <td class="pricing-table__price">1,000円<small>／本</small></td>
+          <td class="pricing-table__price"><span class="pricing-table__price-inner"><span class="pricing-table__amount">1,000円</span><small>／本</small></span></td>
         </tr>
       </tbody>
     </table>
