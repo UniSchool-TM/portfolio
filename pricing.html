@@ -27,21 +27,49 @@
     font-family: var(--font-mono); font-size: 0.8rem; font-weight: 500; letter-spacing: 0.08em;
     border-radius: 4px; padding: 8px 16px;
   }
-  .pricing__list { margin-top: 12px; }
-  .pricing__item { grid-template-columns: 90px 1fr auto; align-items: center; }
-  .pricing__price {
-    font-family: var(--font-en); font-weight: 700; white-space: nowrap;
-    font-size: clamp(1.3rem, 3vw, 1.9rem); letter-spacing: -0.01em;
+  .pricing-table {
+    width: 100%; border-collapse: collapse; margin-top: 8px;
+    border-top: 1px solid var(--ink);
   }
-  .pricing__price small {
-    font-family: var(--font-jp); font-weight: 500; font-size: 0.8rem; color: var(--muted);
+  .pricing-table th, .pricing-table td {
+    padding: 26px 4px; vertical-align: middle;
+    border-bottom: 1px solid var(--line);
   }
-  .pricing__note { color: var(--muted); font-size: 0.92rem; margin-top: 30px; max-width: 46em; }
+  .pricing-table tbody tr { transition: background 0.25s; }
+  .pricing-table tbody tr:hover { background: var(--accent-soft); }
+  .pricing-table th { text-align: left; font-weight: 400; }
+  .pricing-table__name { display: block; font-size: 1.12rem; font-weight: 700; line-height: 1.5; }
+  .pricing-table__desc {
+    display: block; margin-top: 4px;
+    color: var(--muted); font-size: 0.9rem; line-height: 1.75;
+  }
+  .pricing-table__price {
+    text-align: right; white-space: nowrap; padding-left: 24px;
+    font-family: var(--font-en); font-weight: 700;
+    font-size: clamp(1.6rem, 3.4vw, 2.2rem); letter-spacing: -0.01em; line-height: 1.2;
+  }
+  .pricing-table__price small {
+    font-family: var(--font-jp); font-weight: 500; font-size: 0.85rem; color: var(--muted);
+  }
+  .pricing__note {
+    color: #3c403c; font-size: 1rem; line-height: 1.85;
+    margin-top: 24px; max-width: 46em;
+  }
+  .pricing__genre { margin-top: 64px; max-width: 46em; }
+  .pricing__genre-no {
+    font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.06em;
+    color: var(--accent); margin-bottom: 12px;
+  }
+  .pricing__genre h2 {
+    font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 700; line-height: 1.45;
+  }
+  .pricing__genre p:last-child { color: #3c403c; margin-top: 14px; }
   .pricing__cta { margin-top: 56px; text-align: center; }
   .pricing__cta .contact__lead { margin-top: 0; }
   @media (max-width: 640px) {
-    .pricing__item { grid-template-columns: 56px 1fr; }
-    .pricing__price { grid-column: 2; }
+    .pricing-table th, .pricing-table td { padding: 20px 2px; }
+    .pricing-table__price { padding-left: 14px; font-size: 1.45rem; }
+    .pricing-table__price small { display: block; margin-top: 2px; }
   }
 </style>
 </head>
@@ -95,42 +123,46 @@
       <p class="pricing__badge">全プラン 修正無制限</p>
     </header>
 
-    <ol class="achv pricing__list">
-      <li class="achv__item pricing__item reveal">
-        <span class="achv__no">01</span>
-        <div>
-          <h3>横動画</h3>
-          <p>YouTubeなどの横型動画の編集。完成尺10分ごとに計算します。</p>
-        </div>
-        <p class="pricing__price">5,000円<small>／10分ごと</small></p>
-      </li>
-      <li class="achv__item pricing__item reveal">
-        <span class="achv__no">02</span>
-        <div>
-          <h3>ショート</h3>
-          <p>縦型ショート動画の編集、1本あたりの料金です。</p>
-        </div>
-        <p class="pricing__price">2,000円<small>／本</small></p>
-      </li>
-      <li class="achv__item pricing__item reveal">
-        <span class="achv__no">03</span>
-        <div>
-          <h3>サムネイル</h3>
-          <p>動画サムネイルの制作、1枚あたりの料金です。</p>
-        </div>
-        <p class="pricing__price">1,000円<small>／枚</small></p>
-      </li>
-      <li class="achv__item pricing__item reveal">
-        <span class="achv__no">04</span>
-        <div>
-          <h3>投稿設定</h3>
-          <p>タイトル・概要欄などの投稿まわりの設定、1本あたりの料金です。</p>
-        </div>
-        <p class="pricing__price">1,000円<small>／本</small></p>
-      </li>
-    </ol>
+    <table class="pricing-table reveal">
+      <tbody>
+        <tr>
+          <th scope="row">
+            <span class="pricing-table__name">横動画</span>
+            <span class="pricing-table__desc">YouTubeなどの横型動画の編集。完成尺10分ごとに計算します。</span>
+          </th>
+          <td class="pricing-table__price">5,000円<small>／10分ごと</small></td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <span class="pricing-table__name">ショート</span>
+            <span class="pricing-table__desc">縦型ショート動画の編集、1本あたりの料金です。</span>
+          </th>
+          <td class="pricing-table__price">2,000円<small>／本</small></td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <span class="pricing-table__name">サムネイル</span>
+            <span class="pricing-table__desc">動画サムネイルの制作、1枚あたりの料金です。</span>
+          </th>
+          <td class="pricing-table__price">1,000円<small>／枚</small></td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <span class="pricing-table__name">投稿設定</span>
+            <span class="pricing-table__desc">タイトル・概要欄などの投稿まわりの設定、1本あたりの料金です。</span>
+          </th>
+          <td class="pricing-table__price">1,000円<small>／本</small></td>
+        </tr>
+      </tbody>
+    </table>
 
-    <p class="pricing__note reveal">内容により料金が変動する場合があります。まずはお気軽にご相談ください。</p>
+    <p class="pricing__note reveal">※ 料金は目安です。素材の量や編集内容によって変動する場合があります。まずはお気軽にご相談ください。</p>
+
+    <section class="pricing__genre reveal">
+      <p class="pricing__genre-no">( ANY GENRE )</p>
+      <h2>どんな動画でも、まずはご相談ください。</h2>
+      <p>結婚式の映像から、街や地域の紹介、解説動画、学校・自治体のPR、YouTubeやショートまで。ジャンルを問わず対応しています。「こんな動画はできる？」という段階でも大丈夫です。</p>
+    </section>
 
     <div class="pricing__cta reveal">
       <p class="contact__lead">映像制作・SNS案件のご相談はこちらから。</p>
